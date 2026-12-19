@@ -80,9 +80,9 @@ fun LoanCalculatorApp() {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("loan_saved_v1", 0) }
     var page by remember { mutableStateOf("calc") }
-    var amount by remember { mutableStateOf("100000000") }
-    var rate by remember { mutableStateOf("18") }
-    var duration by remember { mutableStateOf("24") }
+    var amount by remember { mutableStateOf("") }
+    var rate by remember { mutableStateOf("") }
+    var duration by remember { mutableStateOf("") }
     var unit by remember { mutableStateOf("month") }
     var error by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<Pair<LoanInput, LoanResult>?>(null) }
@@ -135,8 +135,7 @@ fun LoanCalculatorApp() {
                 ) {
                     item {
                         Column {
-                            Text("ماشین‌حساب اقساط", fontSize = 23.sp, fontWeight = FontWeight.Bold, color = Ink)
-                            Text("محاسبه واقعی وام اقساطی", color = Muted, fontSize = 14.sp)
+                            Text("ماشین حساب اقساط", fontSize = 23.sp, fontWeight = FontWeight.Bold, color = Ink)
                         }
                     }
                     when (page) {
@@ -145,9 +144,9 @@ fun LoanCalculatorApp() {
                                 Surface(color = Color.White, shape = RoundedCornerShape(22.dp), shadowElevation = 3.dp) {
                                     Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                                         Text("اطلاعات وام", fontSize = 19.sp, fontWeight = FontWeight.Bold)
-                                        LoanInputField("مبلغ وام", amount, { amount = it.filter(Char::isDigit); error = "" }, "تومان", KeyboardType.Number)
-                                        LoanInputField("نرخ سود سالانه", rate, { rate = it.filter { c -> c.isDigit() || c == '.' }; error = "" }, "درصد", KeyboardType.Decimal)
-                                        LoanInputField("مدت بازپرداخت", duration, { duration = it.filter(Char::isDigit); error = "" }, "", KeyboardType.Number)
+                                        LoanInputField("مبلغ وام", amount, { amount = it.filter(Char::isDigit); error = "" }, "تومان", KeyboardType.Number, "مثلاً ۱۰۰۰۰۰۰۰۰")
+                                        LoanInputField("نرخ سود سالانه", rate, { rate = it.filter { c -> c.isDigit() || c == '.' || c == '٫' }; error = "" }, "درصد", KeyboardType.Decimal, "مثلاً ۱۸")
+                                        LoanInputField("مدت بازپرداخت", duration, { duration = it.filter(Char::isDigit); error = "" }, "", KeyboardType.Number, "مثلاً ۲۴")
                                         Text("واحد مدت", fontWeight = FontWeight.SemiBold)
                                         Row(Modifier.fillMaxWidth().background(Bg, RoundedCornerShape(13.dp)).padding(4.dp)) {
                                             UnitChoice("ماه", unit == "month", Modifier.weight(1f)) { unit = "month"; error = ""; if (result != null && calculate()) page = "result" }
@@ -282,11 +281,12 @@ fun LoanCalculatorApp() {
 }
 
 @Composable
-private fun LoanInputField(label: String, value: String, onValue: (String) -> Unit, suffix: String, keyboard: KeyboardType) {
+private fun LoanInputField(label: String, value: String, onValue: (String) -> Unit, suffix: String, keyboard: KeyboardType, hint: String) {
     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Text(label, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
         OutlinedTextField(
             value = value, onValueChange = onValue, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
+            placeholder = { Text(hint, color = Muted.copy(alpha = 0.65f)) },
             singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = keyboard),
             trailingIcon = { if (suffix.isNotEmpty()) Text(suffix, color = Muted, modifier = Modifier.padding(end = 8.dp)) },
             shape = RoundedCornerShape(14.dp),
