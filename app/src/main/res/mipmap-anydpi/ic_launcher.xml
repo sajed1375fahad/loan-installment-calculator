@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- پس‌زمینه فیروزه‌ای با گوشه‌های گرد -->
+    <path android:fillColor="#0F766E"
+        android:pathData="M18,2 L90,2 Q106,2 106,18 L106,90 Q106,106 90,106 L18,106 Q2,106 2,90 L2,18 Q2,2 18,2 Z"/>
+    <path android:fillColor="#0D9488"
+        android:pathData="M18,5 L90,5 Q103,5 103,18 L103,90 Q103,103 90,103 L18,103 Q5,103 5,90 L5,18 Q5,5 18,5 Z"/>
+    <!-- بدنه ماشین‌حساب -->
+    <path android:fillColor="#0F172A"
+        android:pathData="M15,27 Q15,21 21,21 L57,21 Q64,21 64,28 L64,83 Q64,89 58,89 L21,89 Q15,89 15,83 Z"/>
+    <path android:fillColor="#CCFBF1"
+        android:pathData="M20,27 L59,27 L59,41 L20,41 Z"/>
+    <path android:fillColor="#0F766E"
+        android:pathData="M25,30 L31,30 L31,38 L25,38 Z M35,30 L41,30 L41,38 L35,38 Z M45,30 L54,30 L54,38 L45,38 Z"/>
+    <!-- کلیدهای ماشین‌حساب -->
+    <path android:fillColor="#CBD5E1"
+        android:pathData="M21,47 L29,47 L29,55 L21,55 Z M34,47 L42,47 L42,55 L34,55 Z M47,47 L55,47 L55,55 L47,55 Z M21,60 L29,60 L29,68 L21,68 Z M34,60 L42,60 L42,68 L34,68 Z M47,60 L55,60 L55,68 L47,68 Z M21,73 L29,73 L29,81 L21,81 Z M34,73 L42,73 L42,81 L34,81 Z"/>
+    <path android:fillColor="#F59E0B"
+        android:pathData="M47,73 L55,73 L55,81 L47,81 Z"/>
+    <!-- نمودار رشد -->
+    <path android:fillColor="#99F6E4"
+        android:pathData="M69,47 L76,47 L76,69 L69,69 Z M80,39 L87,39 L87,69 L80,69 Z M91,30 L98,30 L98,69 L91,69 Z"/>
+    <path android:fillColor="#FDE68A"
+        android:pathData="M68,77 L74,77 L74,82 L68,82 Z M78,73 L84,73 L84,82 L78,82 Z M88,69 L94,69 L94,82 L88,82 Z"/>
+    <!-- سکه‌های طلایی -->
+    <path android:fillColor="#F59E0B"
+        android:pathData="M69,85 C69,81 77,78 86,78 C95,78 102,81 102,85 C102,89 95,92 86,92 C77,92 69,89 69,85 Z"/>
+    <path android:fillColor="#FCD34D"
+        android:pathData="M72,84 C72,82 78,80 86,80 C94,80 99,82 99,84 C99,86 94,88 86,88 C78,88 72,86 72,84 Z"/>
+    <path android:fillColor="#D97706"
+        android:pathData="M69,88 L69,93 C69,97 77,100 86,100 C95,100 102,97 102,93 L102,88 C99,92 93,94 86,94 C78,94 72,92 69,88 Z"/>
+    <path android:fillColor="#FDE68A"
+        android:pathData="M83,83 L89,83 L89,90 L83,90 Z"/>
+</vector>
