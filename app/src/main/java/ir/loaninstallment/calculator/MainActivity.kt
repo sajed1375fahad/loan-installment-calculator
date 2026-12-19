@@ -47,6 +47,13 @@ data class LoanInput(val amount: Double, val rate: Double, val duration: Int, va
 data class LoanResult(val payment: Double, val total: Double, val interest: Double, val monthlyRate: Double, val months: Int)
 data class SavedLoan(val id: Long, val title: String, val input: LoanInput, val result: LoanResult, val savedAt: Long)
 
+private fun latinDigits(value: String): String = value
+    .replace(Regex("[۰-۹]")) { (it.value[0] - '۰').toString() }
+    .replace(Regex("[٠-٩]")) { (it.value[0] - '٠').toString() }
+    .replace('٫', '.')
+    .replace(",", "")
+    .replace("٬", "")
+
 private fun number(value: Double): String = NumberFormat.getNumberInstance(fa).format(value.toLong())
 private fun decimal(value: Double): String = NumberFormat.getNumberInstance(fa).apply { maximumFractionDigits = 2 }.format(value)
 
@@ -94,9 +101,9 @@ fun LoanCalculatorApp() {
 
     fun persist() { prefs.edit().putString("items", gson.toJson(saved)).apply() }
     fun calculate(): Boolean {
-        val a = amount.toDoubleOrNull()
-        val r = rate.toDoubleOrNull()
-        val d = duration.toIntOrNull()
+        val a = latinDigits(amount).toDoubleOrNull()
+        val r = latinDigits(rate).toDoubleOrNull()
+        val d = latinDigits(duration).toIntOrNull()
         error = when {
             a == null || !a.isFinite() || a <= 0 -> "مبلغ وام باید بیشتر از صفر باشد."
             r == null || !r.isFinite() || r !in 0.0..100.0 -> "نرخ سود باید بین صفر تا ۱۰۰ باشد."
